@@ -46,6 +46,11 @@ jobs:
         run: ruff format --check .
       - name: Ruff lint
         run: ruff check .
+      # android/patches/ are applied to Piru/ and Shared/ by path with exact context, so a
+      # reworded comment upstream is enough to stop the Android build. Seconds to check here;
+      # the full APK build is android.yml, run only when android/ changes and on release tags.
+      - name: Android patches still apply
+        run: python3 android/tools/stage.py --check
       - name: Validate curated substances
         run: python3 pipeline/build/validate_curated.py
       - name: Pipeline tests (parsers, validators, built-DB invariants)

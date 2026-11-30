@@ -3,6 +3,9 @@
 # (under $PIRU_ANDROID unless overridden): the swift.org
 # toolchain (the Android SDK must match it exactly; Xcode's Swift is not accepted), the Swift
 # SDK for Android, NDK r30, SQLite, and an emulator with an Android 36 arm64 image.
+# PIRU_SETUP_NO_EMULATOR=1 leaves out the emulator and its image, for a host that only builds.
+# Each download is fetched only while what it unpacks to is missing, so a restored cache of
+# the unpacked pieces needs none of them.
 set -e
 . "${0:A:h}/env.sh"
 
@@ -22,22 +25,20 @@ mkdir -p "$PIRU_ANDROID"/{downloads,swift-sdks} "${PIRU_SWIFT_TOOLCHAIN:h}" "$AN
 cd "$PIRU_ANDROID/downloads"
 fetch() { [[ -f "$2" ]] || curl -fL --progress-bar -o "$2" "$1"; }
 
-fetch "https://download.swift.org/${SWIFT_VERSION_TAG:l}/xcode/$SWIFT_VERSION_TAG/$SWIFT_VERSION_TAG-osx.pkg" swift.pkg
-fetch "https://download.swift.org/${SWIFT_VERSION_TAG:l}/android-sdk/$SWIFT_VERSION_TAG/${SWIFT_VERSION_TAG}_android.artifactbundle.tar.gz" android.artifactbundle.tar.gz
-echo "21fb555122a3d801ad943d48df7ebffdd8824de61c25c180bb792d3edaee0b43  android.artifactbundle.tar.gz" | shasum -a 256 -c
-fetch https://dl.google.com/android/repository/android-ndk-r30-Darwin.zip ndk.zip
-fetch "https://sqlite.org/2026/$SQLITE_AMALGAMATION.zip" sqlite.zip
-fetch https://dl.google.com/android/repository/commandlinetools-mac-15641748_latest.zip cmdline-tools.zip
-
 if [[ ! -d "$PIRU_SWIFT_TOOLCHAIN" ]]; then
+  fetch "https://download.swift.org/${SWIFT_VERSION_TAG:l}/xcode/$SWIFT_VERSION_TAG/$SWIFT_VERSION_TAG-osx.pkg" swift.pkg
   pkgutil --check-signature swift.pkg | grep -q 'Notarization: trusted'
   pkgutil --expand-full swift.pkg expanded
   mv expanded/*-package.pkg/Payload "$PIRU_SWIFT_TOOLCHAIN"
   trash expanded
 fi
-swift sdk list --swift-sdks-path "$PIRU_ANDROID/swift-sdks" | grep -q android \
-  || swift sdk install android.artifactbundle.tar.gz --swift-sdks-path "$PIRU_ANDROID/swift-sdks"
+if ! swift sdk list --swift-sdks-path "$PIRU_ANDROID/swift-sdks" | grep -q android; then
+  fetch "https://download.swift.org/${SWIFT_VERSION_TAG:l}/android-sdk/$SWIFT_VERSION_TAG/${SWIFT_VERSION_TAG}_android.artifactbundle.tar.gz" android.artifactbundle.tar.gz
+  echo "21fb555122a3d801ad943d48df7ebffdd8824de61c25c180bb792d3edaee0b43  android.artifactbundle.tar.gz" | shasum -a 256 -c
+  swift sdk install android.artifactbundle.tar.gz --swift-sdks-path "$PIRU_ANDROID/swift-sdks"
+fi
 if [[ ! -d "$ANDROID_NDK_HOME" ]]; then
+  fetch https://dl.google.com/android/repository/android-ndk-r30-Darwin.zip ndk.zip
   unzip -qo ndk.zip -d ndk-expanded
   mkdir -p "${ANDROID_NDK_HOME:h}"
   mv ndk-expanded/android-ndk-r30 "$ANDROID_NDK_HOME"
@@ -45,18 +46,26 @@ if [[ ! -d "$ANDROID_NDK_HOME" ]]; then
 fi
 piru_require_ndk
 sh "$PIRU_ANDROID/swift-sdks/${SWIFT_VERSION_TAG}_android.artifactbundle/swift-android/scripts/setup-android-sdk.sh"
-[[ -d "$SQLITE_AMALGAMATION" ]] || unzip -qo sqlite.zip
+if [[ ! -d "$SQLITE_AMALGAMATION" ]]; then
+  fetch "https://sqlite.org/2026/$SQLITE_AMALGAMATION.zip" sqlite.zip
+  unzip -qo sqlite.zip
+fi
 "${0:A:h}/build-sqlite.sh"
 
 if [[ ! -d "$ANDROID_HOME/cmdline-tools/latest" ]]; then
+  fetch https://dl.google.com/android/repository/commandlinetools-mac-15641748_latest.zip cmdline-tools.zip
   mkdir -p "$ANDROID_HOME/cmdline-tools"
   unzip -qo cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
   mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
 fi
-yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
-  platform-tools emulator "system-images;android-36;google_apis;arm64-v8a" > /dev/null
-echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n piru-spike \
-  -k "system-images;android-36;google_apis;arm64-v8a" -d pixel_8 --force > /dev/null
-# The default 2 GB fails the app's startup under memory pressure (ANR "failed to complete startup").
-sed -i '' 's/^hw.ramSize=.*/hw.ramSize=6G/' "$ANDROID_AVD_HOME/piru-spike.avd/config.ini"
+if [[ -n "${PIRU_SETUP_NO_EMULATOR:-}" ]]; then
+  yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" platform-tools > /dev/null
+else
+  yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+    platform-tools emulator "system-images;android-36;google_apis;arm64-v8a" > /dev/null
+  echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n piru-spike \
+    -k "system-images;android-36;google_apis;arm64-v8a" -d pixel_8 --force > /dev/null
+  # The default 2 GB fails the app's startup under memory pressure (ANR "failed to complete startup").
+  sed -i '' 's/^hw.ramSize=.*/hw.ramSize=6G/' "$ANDROID_AVD_HOME/piru-spike.avd/config.ini"
+fi
 echo "ready: $PIRU_ANDROID (stage $PIRU_ANDROID_STAGE, output $PIRU_ANDROID_BUILD)"
