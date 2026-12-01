@@ -6,4 +6,6 @@
     <string name="log_shortcut">記錄劑量</string>
     <string name="interactions_shortcut">相互作用</string>
     <string name="inventory_shortcut">庫存</string>
+    <string name="health_rationale_title">Piru 與 Health Connect</string>
+    <string name="health_rationale_body">Piru 從 Health Connect 讀取你的心率、靜息心率、血壓、體能訓練和體重，不會向 Health Connect 寫入任何內容。\n\n你的體重用於每次劑量估算。心率和血壓會畫在每個場次的時間軸上，體能訓練則標出哪些心率來自運動。\n\nPiru 讀取的內容只留在這支手機上，絕不會上傳、分享或用於廣告。\n\n你可以隨時在 Health Connect 中更改或移除 Piru 的存取權。\n\n隱私權政策：https://kagerou.glass/piru/privacy</string>
 </resources>

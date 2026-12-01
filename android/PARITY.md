@@ -13,7 +13,6 @@ distributed as GitHub APKs, so a counterpart never depends on Google Play servic
 | Live Activity | none | an ongoing notification with the phase and a countdown | M |
 | Box and label scanner | Scan buttons hidden; Identify a Box says scanning is unavailable | CameraX with ZXing for barcodes (already used for pairing); text recognition later | M / L |
 | Location (search, current place, map) | typed place names only, no coordinates | `LocationManager`, a geocoder, an OSM map | M |
-| Health | unavailable | Health Connect (in progress separately) | M |
 | Skins: animated scenes, Kaleidoscope | every skin's colors, type and buttons apply, over its plain ground; the Kaleidoscope is shelved | scenes through the Canvas composer; the Kaleidoscope's field without Metal | M–L |
 | Timeline pinch zoom and hold to scrub | pan and double-tap zoom | Compose gestures in a composer | M |
 | Chart selection | charts take no touches | selection in the Charts stand-in | M |

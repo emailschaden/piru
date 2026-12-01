@@ -8657,6 +8657,56 @@ T = {
     ),
     # App Lock: the pad's short biometric label
     "Biometrics": ("生物识别", "生物辨識"),
+    # Health Connect (Android): the screens that name Apple Health on iOS
+    "Connect to Health Connect": ("连接 Health Connect", "連接 Health Connect"),
+    "Health Connect": ("Health Connect", "Health Connect"),
+    "Shows your body weight, heart rate, blood pressure and workouts from Health Connect alongside your journal.": (
+        "把 Health Connect 中的体重、心率、血压和锻炼与你的日记并排显示。",
+        "把 Health Connect 中的體重、心率、血壓和體能訓練與你的日記並排顯示。",
+    ),
+    "Change Access in Health Connect": (
+        "在 Health Connect 中更改访问权限",
+        "在 Health Connect 中更改存取權",
+    ),
+    "Health Connect could not be opened.": (
+        "无法打开 Health Connect。",
+        "無法開啟 Health Connect。",
+    ),
+    "Health Connect decides what Piru can read. A type turned off there shows nothing here.": (
+        "Piru 能读取什么由 Health Connect 决定。在那里关闭的类型，这里不会显示任何内容。",
+        "Piru 能讀取什麼由 Health Connect 決定。在那裡關閉的類型，這裡不會顯示任何內容。",
+    ),
+    "Install Health Connect": ("安装 Health Connect", "安裝 Health Connect"),
+    "Google Play could not be opened.": ("无法打开 Google Play。", "無法開啟 Google Play。"),
+    "Piru reads your weight, heart rate and blood pressure through Health Connect, which this phone gets from Google Play.": (
+        "Piru 通过 Health Connect 读取你的体重、心率和血压，这部手机需要从 Google Play 获取它。",
+        "Piru 透過 Health Connect 讀取你的體重、心率和血壓，這支手機需要從 Google Play 取得它。",
+    ),
+    "Health Connect isn't available on this phone.": (
+        "此手机不支持 Health Connect。",
+        "此手機不支援 Health Connect。",
+    ),
+    "Shows your heart rate and blood pressure on each session's timeline.": (
+        "在每个场次的时间线上显示你的心率和血压。",
+        "在每個場次的時間軸上顯示你的心率和血壓。",
+    ),
+    "Synced from Health Connect. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh.": (
+        "已从 Health Connect 同步。体重决定每项剂量估算，因为越轻，同样的剂量作用越强。",
+        "已從 Health Connect 同步。體重決定每項劑量估算，因為越輕，同樣的劑量作用越強。",
+    ),
+    "Synced from Health Connect. Check the number looks right.": (
+        "已从 Health Connect 同步。请确认数值无误。",
+        "已從 Health Connect 同步。請確認數值無誤。",
+    ),
+    "Change what Piru can see anytime in Health Connect.": (
+        "你随时可以在 Health Connect 中更改 Piru 能看到的内容。",
+        "你隨時可以在 Health Connect 中更改 Piru 能看到的內容。",
+    ),
+    "The Health Connect sample nearest this time.": (
+        "最接近此时间的 Health Connect 样本。",
+        "最接近此時間的 Health Connect 樣本。",
+    ),
+    "This device · Health Connect": ("本设备 · Health Connect", "本裝置 · Health Connect"),
 }
 
 # Widget translations
@@ -10036,6 +10086,26 @@ if __name__ == "__main__":
             "%lld more",
             "%@ %@ remaining, %lld%% eliminated",
             "One standard drink",
+        }
+    )
+    NEW_KEYS.update(
+        {
+            "Connect to Health Connect",
+            "Health Connect",
+            "Shows your body weight, heart rate, blood pressure and workouts from Health Connect alongside your journal.",
+            "Change Access in Health Connect",
+            "Health Connect could not be opened.",
+            "Health Connect decides what Piru can read. A type turned off there shows nothing here.",
+            "Install Health Connect",
+            "Google Play could not be opened.",
+            "Piru reads your weight, heart rate and blood pressure through Health Connect, which this phone gets from Google Play.",
+            "Health Connect isn't available on this phone.",
+            "Shows your heart rate and blood pressure on each session's timeline.",
+            "Synced from Health Connect. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh.",
+            "Synced from Health Connect. Check the number looks right.",
+            "Change what Piru can see anytime in Health Connect.",
+            "The Health Connect sample nearest this time.",
+            "This device · Health Connect",
         }
     )
     NEW_KEYS.add("^[%lld result](inflect: true)")

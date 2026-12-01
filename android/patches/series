@@ -14,7 +14,6 @@
 0015-capped-width-view.patch
 0016-folder-backup.patch
 0017-settings-report-a-problem.patch
-0018-your-body-no-health.patch
 0019-stepper-field-plain.patch
 0020-milestone-stack-view.patch
 0021-inflected-string-plain.patch
@@ -35,6 +34,7 @@
 0036-kaleidoscope-off.patch
 0037-kaleidoscope-field.patch
 0038-kaleidoscope-palette.patch
+0039-health-connect.patch
 0040-skins-free.patch
 0041-skins-no-store.patch
 0042-skin-preview-swatch.patch

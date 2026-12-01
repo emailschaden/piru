@@ -91,6 +91,7 @@ open class MainActivity: AppCompatActivity {
         AndroidCamera.register(this)
         AndroidPrivacy.register(this)
         AndroidHaptics.register(this)
+        AndroidHealth.register(this)
         enableEdgeToEdge()
 
         setContent {

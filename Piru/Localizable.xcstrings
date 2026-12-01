@@ -112163,6 +112163,454 @@
         }
       }
     },
+    "Connect to Health Connect" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接 Health Connect"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連接 Health Connect"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar con Health Connect"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar con Health Connect"
+          }
+        }
+      }
+    },
+    "Health Connect" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect"
+          }
+        }
+      }
+    },
+    "Shows your body weight, heart rate, blood pressure and workouts from Health Connect alongside your journal." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 Health Connect 中的体重、心率、血压和锻炼与你的日记并排显示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 Health Connect 中的體重、心率、血壓和體能訓練與你的日記並排顯示。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra tu peso corporal, frecuencia cardíaca, presión arterial y entrenamientos de Health Connect junto a tu diario."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra tu peso corporal, frecuencia cardíaca, presión arterial y entrenamientos de Health Connect junto a tu diario."
+          }
+        }
+      }
+    },
+    "Change Access in Health Connect" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Health Connect 中更改访问权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Health Connect 中更改存取權"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el acceso en Health Connect"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el acceso en Health Connect"
+          }
+        }
+      }
+    },
+    "Health Connect could not be opened." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开 Health Connect。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟 Health Connect。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir Health Connect."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir Health Connect."
+          }
+        }
+      }
+    },
+    "Health Connect decides what Piru can read. A type turned off there shows nothing here." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piru 能读取什么由 Health Connect 决定。在那里关闭的类型，这里不会显示任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piru 能讀取什麼由 Health Connect 決定。在那裡關閉的類型，這裡不會顯示任何內容。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect decide lo que Piru puede leer. Un tipo que desactives ahí no mostrará nada aquí."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect decide lo que Piru puede leer. Un tipo que desactives ahí no mostrará nada aquí."
+          }
+        }
+      }
+    },
+    "Install Health Connect" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装 Health Connect"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝 Health Connect"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar Health Connect"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar Health Connect"
+          }
+        }
+      }
+    },
+    "Google Play could not be opened." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开 Google Play。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟 Google Play。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir Google Play."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir Google Play."
+          }
+        }
+      }
+    },
+    "Piru reads your weight, heart rate and blood pressure through Health Connect, which this phone gets from Google Play." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piru 通过 Health Connect 读取你的体重、心率和血压，这部手机需要从 Google Play 获取它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piru 透過 Health Connect 讀取你的體重、心率和血壓，這支手機需要從 Google Play 取得它。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piru lee tu peso, tu frecuencia cardíaca y tu presión arterial a través de Health Connect, que este teléfono obtiene de Google Play."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piru lee tu peso, tu frecuencia cardíaca y tu presión arterial a través de Health Connect, que este teléfono obtiene de Google Play."
+          }
+        }
+      }
+    },
+    "Health Connect isn't available on this phone." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手机不支持 Health Connect。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手機不支援 Health Connect。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect no está disponible en este teléfono."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health Connect no está disponible en este teléfono."
+          }
+        }
+      }
+    },
+    "Shows your heart rate and blood pressure on each session's timeline." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在每个场次的时间线上显示你的心率和血压。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在每個場次的時間軸上顯示你的心率和血壓。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra tu frecuencia cardíaca y tu presión arterial en la línea de tiempo de cada sesión."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra tu frecuencia cardíaca y tu presión arterial en la línea de tiempo de cada sesión."
+          }
+        }
+      }
+    },
+    "Synced from Health Connect. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从 Health Connect 同步。体重决定每项剂量估算，因为越轻，同样的剂量作用越强。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已從 Health Connect 同步。體重決定每項劑量估算，因為越輕，同樣的劑量作用越強。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizado desde Health Connect. Tu peso calibra cada estimación de dosis, porque la misma dosis pega más fuerte cuanto menos pesas."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizado desde Health Connect. Tu peso calibra cada estimación de dosis, porque la misma dosis pega más fuerte cuanto menos pesas."
+          }
+        }
+      }
+    },
+    "Synced from Health Connect. Check the number looks right." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已从 Health Connect 同步。请确认数值无误。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已從 Health Connect 同步。請確認數值無誤。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizado desde Health Connect. Comprueba que el número sea correcto."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizado desde Health Connect. Comprueba que el número sea correcto."
+          }
+        }
+      }
+    },
+    "Change what Piru can see anytime in Health Connect." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你随时可以在 Health Connect 中更改 Piru 能看到的内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你隨時可以在 Health Connect 中更改 Piru 能看到的內容。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes cambiar lo que Piru ve en cualquier momento desde Health Connect."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes cambiar lo que Piru ve en cualquier momento desde Health Connect."
+          }
+        }
+      }
+    },
+    "The Health Connect sample nearest this time." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最接近此时间的 Health Connect 样本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最接近此時間的 Health Connect 樣本。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La muestra de Health Connect más cercana a esta hora."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La muestra de Health Connect más cercana a esta hora."
+          }
+        }
+      }
+    },
+    "This device · Health Connect" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本设备 · Health Connect"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本裝置 · Health Connect"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo · Health Connect"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo · Health Connect"
+          }
+        }
+      }
+    },
     "Every skin is free on Android." : {
       "localizations" : {
         "zh-Hans" : {

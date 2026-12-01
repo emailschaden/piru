@@ -4047,6 +4047,23 @@ ES = {
     "Your fingerprint or face opens whichever journal is showing.": "Tu huella o tu cara abren el diario que se esté mostrando.",
     # App Lock: the pad's short biometric label
     "Biometrics": "Biometría",
+    # Health Connect (Android): the screens that name Apple Health on iOS
+    "Connect to Health Connect": "Conectar con Health Connect",
+    "Health Connect": "Health Connect",
+    "Shows your body weight, heart rate, blood pressure and workouts from Health Connect alongside your journal.": "Muestra tu peso corporal, frecuencia cardíaca, presión arterial y entrenamientos de Health Connect junto a tu diario.",
+    "Change Access in Health Connect": "Cambiar el acceso en Health Connect",
+    "Health Connect could not be opened.": "No se pudo abrir Health Connect.",
+    "Health Connect decides what Piru can read. A type turned off there shows nothing here.": "Health Connect decide lo que Piru puede leer. Un tipo que desactives ahí no mostrará nada aquí.",
+    "Install Health Connect": "Instalar Health Connect",
+    "Google Play could not be opened.": "No se pudo abrir Google Play.",
+    "Piru reads your weight, heart rate and blood pressure through Health Connect, which this phone gets from Google Play.": "Piru lee tu peso, tu frecuencia cardíaca y tu presión arterial a través de Health Connect, que este teléfono obtiene de Google Play.",
+    "Health Connect isn't available on this phone.": "Health Connect no está disponible en este teléfono.",
+    "Shows your heart rate and blood pressure on each session's timeline.": "Muestra tu frecuencia cardíaca y tu presión arterial en la línea de tiempo de cada sesión.",
+    "Synced from Health Connect. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh.": "Sincronizado desde Health Connect. Tu peso calibra cada estimación de dosis, porque la misma dosis pega más fuerte cuanto menos pesas.",
+    "Synced from Health Connect. Check the number looks right.": "Sincronizado desde Health Connect. Comprueba que el número sea correcto.",
+    "Change what Piru can see anytime in Health Connect.": "Puedes cambiar lo que Piru ve en cualquier momento desde Health Connect.",
+    "The Health Connect sample nearest this time.": "La muestra de Health Connect más cercana a esta hora.",
+    "This device · Health Connect": "Este dispositivo · Health Connect",
 }
 
 # Spain only: the few strings Spain must see differently, such as the iOS Settings
