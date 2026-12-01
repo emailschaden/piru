@@ -4,8 +4,9 @@
 # The key lives only in the login keychain, as two generic-password items: the PKCS12 keystore
 # in base64 (service piru-android-release-keystore) and its password (service
 # piru-android-release-password). The keystore is written to a private temporary file for the
-# length of the signing and trashed after. Without the key this fails: an APK signed with any
-# other key could never update an installed copy.
+# length of the signing and trashed after. A host without that keychain (CI) passes the same two
+# values as PIRU_RELEASE_KEYSTORE_B64 and PIRU_RELEASE_KEYSTORE_PASSWORD. Without the key this
+# fails: an APK signed with any other key could never update an installed copy.
 set -e
 TOOLS="${0:A:h}"
 . "$TOOLS/env.sh"
@@ -15,10 +16,15 @@ UNSIGNED="$1"
 SIGNED="$2"
 BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 
-KEYSTORE_B64=$(security find-generic-password -a piru -s piru-android-release-keystore -w 2> /dev/null) \
-    || { echo "sign-apk: no release keystore in the keychain (piru-android-release-keystore)" >&2; exit 1; }
-PASSWORD=$(security find-generic-password -a piru -s piru-android-release-password -w 2> /dev/null) \
-    || { echo "sign-apk: no keystore password in the keychain (piru-android-release-password)" >&2; exit 1; }
+if [[ -n "${PIRU_RELEASE_KEYSTORE_B64:-}" && -n "${PIRU_RELEASE_KEYSTORE_PASSWORD:-}" ]]; then
+    KEYSTORE_B64="$PIRU_RELEASE_KEYSTORE_B64"
+    PASSWORD="$PIRU_RELEASE_KEYSTORE_PASSWORD"
+else
+    KEYSTORE_B64=$(security find-generic-password -a piru -s piru-android-release-keystore -w 2> /dev/null) \
+        || { echo "sign-apk: no release keystore in the keychain (piru-android-release-keystore)" >&2; exit 1; }
+    PASSWORD=$(security find-generic-password -a piru -s piru-android-release-password -w 2> /dev/null) \
+        || { echo "sign-apk: no keystore password in the keychain (piru-android-release-password)" >&2; exit 1; }
+fi
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/piru-sign.XXXXXX")
 chmod 700 "$WORK"

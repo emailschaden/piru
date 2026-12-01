@@ -179,6 +179,15 @@ android/tools/package-apk.sh   # Gradle → APK, installs on a running emulator
 `PIRU_CONFIG=release` on both scripts builds the optimized APK. `build-app.sh` writes every
 bridge compiler error to `$PIRU_ANDROID_BUILD/app.errors`.
 
+CI runs the same scripts (`.github/workflows/android.yml`, a macOS runner, setup with
+`PIRU_SETUP_NO_EMULATOR=1`): a pull request touching `android/` gets a debug APK as a run
+artifact, and a `v*` tag gets the release APK, attached to that tag's release (a new one as a
+draft). The release APK is signed only when the repository's secrets hold the key, as
+`PIRU_RELEASE_KEYSTORE_B64` (the PKCS12 keystore in base64) and
+`PIRU_RELEASE_KEYSTORE_PASSWORD`, which `sign-apk.sh` reads in place of the keychain;
+otherwise it is left unsigned, never signed with another key. Every pull request also runs
+`stage.py --check` on Linux, which catches an upstream edit that stops a patch applying.
+
 The build runs on macOS with Xcode. Every path it uses comes from the environment, with the
 defaults below (`tools/env.sh` for the shell tools, `tools/android_paths.py` for the Python
 ones). Export a variable to move that piece; the scripts stop with the variable's name when
