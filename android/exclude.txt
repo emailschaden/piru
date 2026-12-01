@@ -26,10 +26,12 @@ Piru/Views/Launch/AppMovedView.swift
 # Android/PlatformCompat+Android.swift is its Android branch.
 Piru/Utilities/PlatformCompat.swift
 
-# Built on Apple frameworks Android lacks; Android/Platform/Frameworks+Android.swift declares
-# the same API with the feature off (Health, StoreKit, MapKit search, TipKit).
+# HealthKit; Android/Platform/Health+Android.swift declares the same API over Health Connect.
 Piru/Utilities/HealthKitVitals.swift
 Piru/Utilities/HealthKitBodyMass.swift
+
+# Built on Apple frameworks Android lacks; Android/Platform/Frameworks+Android.swift declares
+# the same API with the feature off (StoreKit, MapKit search, TipKit).
 Piru/Data/Services/SkinShop.swift
 Piru/Views/Journal/DailyDose/LocationPickerView.swift
 Piru/Utilities/OnboardingTips.swift

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher shortcut's labels and its failure message (Skip/AndroidDiagnostics.kt). Android
-     reads shortcut labels from string resources, so these sit outside Localizable.xcstrings. -->
+<!-- The launcher shortcut's labels and its failure message (Skip/AndroidDiagnostics.kt), and the
+     Health Connect privacy screen (Skip/AndroidHealth.kt). Android reads shortcut labels from
+     string resources, and that screen opens without the app's UI, so these sit outside
+     Localizable.xcstrings. -->
 <resources>
     <string name="report_shortcut_short">Report</string>
     <string name="report_shortcut_long">Report a problem</string>
     <string name="report_failed">The report could not be written.</string>
+    <string name="health_rationale_title">Piru and Health Connect</string>
+    <string name="health_rationale_body">Piru reads your heart rate, resting heart rate, blood pressure, workouts and body weight from Health Connect. It writes nothing to Health Connect.\n\nYour weight sizes each dose estimate. Heart rate and blood pressure are drawn on each session\'s timeline, and workouts mark the heart rate that came from exercise.\n\nWhat Piru reads stays on this phone. It is never uploaded, shared or used for ads.\n\nChange or remove Piru\'s access anytime in Health Connect.\n\nPrivacy policy: https://kagerou.glass/piru/privacy</string>
 </resources>

@@ -9,7 +9,7 @@ Piru's Android app compiles the iOS Swift sources through Skip Fuse, bridges Swi
 
 The iOS app remains the product source. Shared-code refactors must also improve iOS; Android-specific changes belong in the translation layer. Rebuild Android for every Piru release and repair translations that no longer apply.
 
-Compose handles layouts SkipUI cannot express. Widgets, Live Activities, Health Connect, the watch app, skins, and a store are outside the current Android scope.
+Compose handles layouts SkipUI cannot express. Widgets, Live Activities, the watch app, skins, and a store are outside the current Android scope.
 
 ## Principles
 

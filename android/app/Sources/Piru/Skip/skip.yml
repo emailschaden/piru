@@ -6,7 +6,8 @@ skip:
 # The pairing scanner (Skip/AndroidQRScanner.kt): CameraX for the preview and frames, ZXing to
 # read the QR code in them. App Lock's fingerprint or face prompt (Skip/AndroidPrivacy.kt):
 # AndroidX Biometric. All are Apache-2.0 and need no Google Play services, so they work on any
-# phone the APK installs on.
+# phone the APK installs on. Health (Skip/AndroidHealth.kt): the Health Connect client, also
+# Apache-2.0, which talks to Health Connect where the phone has it and to nothing otherwise.
 build:
   contents:
     - block: 'dependencies'
@@ -16,3 +17,4 @@ build:
         - 'implementation("androidx.camera:camera-lifecycle:1.6.2")'
         - 'implementation("androidx.camera:camera-view:1.6.2")'
         - 'implementation("com.google.zxing:core:3.5.4")'
+        - 'implementation("androidx.health.connect:connect-client:1.1.0")'

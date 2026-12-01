@@ -1,0 +1,158 @@
+Android reads Health Connect where iOS reads Apple Health (Android/Platform/Health+Android.swift): the screens name Health Connect, and Your Body offers its settings, or its install from Google Play, instead of iOS's Settings path
+
+diff --git a/Piru/Views/Journal/Session/Notes/SessionNoteEditor.swift b/Piru/Views/Journal/Session/Notes/SessionNoteEditor.swift
+index 5b9f4da..17537e2 100644
+--- a/Piru/Views/Journal/Session/Notes/SessionNoteEditor.swift
++++ b/Piru/Views/Journal/Session/Notes/SessionNoteEditor.swift
+@@ -324,7 +324,11 @@ struct SessionNoteEditor: View {
+             }
+         } footer: {
+             if draft.heartRate != nil {
++                #if os(Android)
++                    Text("The Health Connect sample nearest this time.")
++                #else
+                 Text("The Apple Health sample nearest this time.")
++                #endif
+             }
+         }
+     }
+diff --git a/Piru/Views/Onboarding/OnboardingHealthStep.swift b/Piru/Views/Onboarding/OnboardingHealthStep.swift
+index e7c3a6b..0a9ca61 100644
+--- a/Piru/Views/Onboarding/OnboardingHealthStep.swift
++++ b/Piru/Views/Onboarding/OnboardingHealthStep.swift
+@@ -29,8 +29,13 @@ struct OnboardingHealthStep: View {
+     @State private var noReadNote = false
+ 
+     var body: some View {
++        #if os(Android)
++            let title: LocalizedStringResource = "Connect to Health Connect"
++        #else
++        let title: LocalizedStringResource = "Connect Apple Health"
++        #endif
+         OnboardingLayout(
+-            title: "Connect Apple Health",
++            title: title,
+             subtitle: "Show your body weight and heart rate from Health alongside your journal entries, on the session timeline.",
+         ) {
+             OnboardingIconHero(symbol: "heart.text.square.fill")
+@@ -62,6 +67,15 @@ struct OnboardingHealthStep: View {
+ 
+     private var noteView: some View {
+         Group {
++            #if os(Android)
++                if healthValue != nil {
++                    Label("Synced from Health Connect. Check the number looks right.", systemImage: "checkmark.circle")
++                } else if noReadNote {
++                    Label("Couldn't read a weight from Health. Set it above instead.", systemImage: "exclamationmark.circle")
++                } else {
++                    Label("Change what Piru can see anytime in Health Connect.", systemImage: "heart.text.square")
++                }
++            #else
+             if healthValue != nil {
+                 Label("Synced from Apple Health. Check the number looks right.", systemImage: "checkmark.circle")
+             } else if noReadNote {
+@@ -69,6 +83,7 @@ struct OnboardingHealthStep: View {
+             } else {
+                 Label("Change what Piru can see anytime in the Health app's settings.", systemImage: "heart.text.square")
+             }
++            #endif
+         }
+         .font(.footnote)
+         .foregroundStyle(Theme.secondaryLabel)
+diff --git a/Piru/Views/Profiles/ProfilesSettingsView.swift b/Piru/Views/Profiles/ProfilesSettingsView.swift
+index 2ef4b83..fcab862 100644
+--- a/Piru/Views/Profiles/ProfilesSettingsView.swift
++++ b/Piru/Views/Profiles/ProfilesSettingsView.swift
+@@ -55,8 +55,13 @@ private struct ProfileRow: View {
+                 Text(verbatim: profile.name)
+                 if profile.isOwner {
+                     if HealthKitVitals.shared.isOn(overlay: showSessionVitals) {
++                        #if os(Android)
++                            Text("This device · Health Connect")
++                                .captionSecondary()
++                        #else
+                         Text("This device · Apple Health")
+                             .captionSecondary()
++                        #endif
+                     } else {
+                         Text("This device")
+                             .captionSecondary()
+diff --git a/Piru/Views/Settings/About/AboutPrivacySection.swift b/Piru/Views/Settings/About/AboutPrivacySection.swift
+index 7487d3e..2aeda79 100644
+--- a/Piru/Views/Settings/About/AboutPrivacySection.swift
++++ b/Piru/Views/Settings/About/AboutPrivacySection.swift
+@@ -16,11 +16,19 @@ struct AboutPrivacySection: View {
+                 systemImage: "book",
+                 caption: Text("Stored in the app on this device, and in any device or iCloud backup your settings make of it. Anyone who can unlock the device can read it."),
+             )
++            #if os(Android)
++                CaptionedRowLabel(
++                    title: "Health Connect",
++                    systemImage: "heart.text.square",
++                    caption: Text("Used only when you connect it, for display beside your journal."),
++                )
++            #else
+             CaptionedRowLabel(
+                 title: "Apple Health",
+                 systemImage: "heart.text.square",
+                 caption: Text("Used only when you connect it, for display beside your journal."),
+             )
++            #endif
+             CaptionedRowLabel(
+                 title: "Exports and backups",
+                 systemImage: "square.and.arrow.up",
+diff --git a/Piru/Views/Settings/YourBodyView.swift b/Piru/Views/Settings/YourBodyView.swift
+index 874dff8..45f1b99 100644
+--- a/Piru/Views/Settings/YourBodyView.swift
++++ b/Piru/Views/Settings/YourBodyView.swift
+@@ -27,12 +27,24 @@ struct YourBodyView: View {
+         Form {
+             weightSection
+             metabolismSection
++            #if os(Android)
++                if vitals.isAvailable {
++                    if connectWouldPrompt == true {
++                        HealthConnectConnectSection(isConnecting: isConnecting) { Task { await connect() } }
++                    }
++                    overlaySection
++                    HealthConnectManageSection()
++                } else {
++                    HealthConnectUnavailableSection()
++                }
++            #else
+             if vitals.isAvailable {
+                 if connectWouldPrompt == true { connectSection }
+                 overlaySection
+             } else {
+                 unavailableSection
+             }
++            #endif
+         }
+         .themedPage()
+         .navigationTitle("Your Body")
+@@ -69,8 +81,13 @@ struct YourBodyView: View {
+     /// Source + why, in one line, so weight needs no second "why we ask" section.
+     private var weightFootnote: LocalizedStringResource {
+         switch profile.weightSource {
++        #if os(Android)
++            case .healthKit:
++                "Synced from Health Connect. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh."
++        #else
+         case .healthKit:
+             "Synced from Apple Health. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh."
++        #endif
+         case .manual:
+             "Entered manually. Your weight sizes every dose estimate, since the same dose hits harder the less you weigh."
+         case .estimated:
+@@ -135,7 +152,11 @@ struct YourBodyView: View {
+         } header: {
+             Text("Heart Data")
+         } footer: {
++            #if os(Android)
++                Text("Shows your heart rate and blood pressure on each session's timeline.")
++            #else
+             Text("Shows your heart rate and blood pressure on each session's timeline. If something didn't connect (blood pressure especially, which iOS doesn't always prompt for), open **Settings ▸ Privacy & Security ▸ Health ▸ Piru** and turn it on there.")
++            #endif
+         }
+         .listRowBackground(CardBackground())
+     }

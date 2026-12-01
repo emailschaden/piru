@@ -3,4 +3,6 @@
     <string name="report_shortcut_short">Informar</string>
     <string name="report_shortcut_long">Informar de un problema</string>
     <string name="report_failed">No se pudo escribir el informe.</string>
+    <string name="health_rationale_title">Piru y Health Connect</string>
+    <string name="health_rationale_body">Piru lee de Health Connect tu frecuencia cardíaca, tu frecuencia cardíaca en reposo, tu presión arterial, tus entrenamientos y tu peso. No escribe nada en Health Connect.\n\nTu peso ajusta cada estimación de dosis. La frecuencia cardíaca y la presión arterial se dibujan en la línea de tiempo de cada sesión, y los entrenamientos marcan la frecuencia cardíaca que vino del ejercicio.\n\nLo que Piru lee se queda en este teléfono. Nunca se sube, se comparte ni se usa para anuncios.\n\nCambia o retira el acceso de Piru cuando quieras en Health Connect.\n\nPolítica de privacidad: https://kagerou.glass/piru/privacy</string>
 </resources>
