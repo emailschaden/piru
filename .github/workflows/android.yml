@@ -100,6 +100,7 @@ jobs:
           android/tools/build-app.sh || {
             echo "::group::compiler errors"; cat "$PIRU_ANDROID/build/app.errors" || true; echo "::endgroup::"
             echo "::group::transpile log (tail)"; tail -80 "$PIRU_ANDROID/build/transpile.log" || true; echo "::endgroup::"
+            echo "::group::bridge build log (tail)"; tail -150 "$PIRU_ANDROID/build/app.log" || true; echo "::endgroup::"
             exit 1
           }
       # The committed lock holds only at the path it was made in (android/AGENTS.md), so a CI
