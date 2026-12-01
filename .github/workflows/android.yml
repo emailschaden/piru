@@ -53,6 +53,10 @@ jobs:
       PIRU_CONFIG: ${{ github.event.inputs.config || (startsWith(github.ref, 'refs/tags/') && 'release') || 'debug' }}
       PIRU_ANDROID: /Users/runner/piru-android
       PIRU_SETUP_NO_EMULATOR: "1"
+      # The runner image exports its own SDK and an NDK 27, which env.sh would take over the
+      # r30 and SDK that setup.sh installs (and the cache below keeps) under PIRU_ANDROID.
+      ANDROID_NDK_HOME: /Users/runner/piru-android/android-ndk-r30
+      ANDROID_HOME: /Users/runner/piru-android/android-sdk
     steps:
       - uses: actions/checkout@v5
       - name: Fetch the bundled substance DB
