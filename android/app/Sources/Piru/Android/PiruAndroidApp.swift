@@ -86,6 +86,8 @@ private struct JournalRoot: View {
         MainActor.assumeIsolated {
             // Lock After counts from the last stop.
             AppLockStore.shared.returningToForeground()
+            // Health Connect may have been installed or updated while Piru was away.
+            HealthKitVitals.shared.refreshStatus()
         }
         AppLaunch.becameActive(container: PiruAndroidLaunch.activeContainer)
     }
@@ -130,11 +132,23 @@ enum PiruAndroidLaunch {
         }
         let task = Task(name: "Finish launching") {
             AppUpdateCheck.shared.startLaunchCheck()
-            await AppLaunch.finishLaunching(container: container)
+            await AppLaunch.finishLaunching(container: container, hooks: launchHooks)
             finishedLaunching = true
         }
         launch = task
         await task.value
+    }
+
+    /// As on iOS: a weight that came from Health is refreshed without a prompt. A revoked or
+    /// empty read keeps the last weight rather than falling back to the 60 kg default.
+    private static var launchHooks: AppLaunch.Hooks {
+        AppLaunch.Hooks(
+            passesFinished: {
+                if UserProfileStore.shared.weightSource == .healthKit {
+                    Task { await HealthKitBodyMass.shared.syncLatest() }
+                }
+            },
+        )
     }
 
     static let container: ModelContainer = {

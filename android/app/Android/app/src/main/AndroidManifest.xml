@@ -19,6 +19,19 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <!-- Health Connect (Skip/AndroidHealth.kt), read only, asked for when Health is connected:
+         the same five types iOS reads from Apple Health, and the history permission, without
+         which a session older than 30 days before the first grant reads as empty. -->
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_BLOOD_PRESSURE" />
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY" />
+    <!-- Android 13 and earlier: the Health Connect app, which Piru must be able to see to use. -->
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
 
     <application
         android:label="${PRODUCT_NAME}"
@@ -87,6 +100,27 @@
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- What Piru reads from Health Connect and why (Skip/AndroidHealth.kt). Health Connect
+             opens it from its permission sheet, through the first filter on Android 13 and
+             earlier and the alias on 14 and later, and shows no sheet for an app without it. -->
+        <activity
+            android:name="piru.module.HealthPermissionsRationaleActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:name="piru.module.HealthPermissionsUsage"
+            android:exported="true"
+            android:targetActivity="piru.module.HealthPermissionsRationaleActivity"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
         <!-- Shares files as content:// URIs (Skip/AndroidDocuments.kt). -->
         <provider
             android:name="androidx.core.content.FileProvider"

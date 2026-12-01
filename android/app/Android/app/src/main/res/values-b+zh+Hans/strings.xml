@@ -3,4 +3,6 @@
     <string name="report_shortcut_short">报告</string>
     <string name="report_shortcut_long">报告问题</string>
     <string name="report_failed">无法写入报告。</string>
+    <string name="health_rationale_title">Piru 与 Health Connect</string>
+    <string name="health_rationale_body">Piru 从 Health Connect 读取你的心率、静息心率、血压、体能训练和体重，不会向 Health Connect 写入任何内容。\n\n你的体重用于每次剂量估算。心率和血压会画在每个场次的时间线上，体能训练则标出哪些心率来自运动。\n\nPiru 读取的内容只留在这部手机上，绝不会上传、分享或用于广告。\n\n你可以随时在 Health Connect 中更改或移除 Piru 的访问权限。\n\n隐私政策：https://kagerou.glass/piru/privacy</string>
 </resources>

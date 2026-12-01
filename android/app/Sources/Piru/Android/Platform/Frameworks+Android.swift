@@ -1,6 +1,6 @@
 // Apple frameworks with no Android counterpart in this build, as the smallest surface the
 // shared code calls, each behaving the way the app already handles the feature being off:
-// no widgets to reload, no Health data, no StoreKit, no MapKit search.
+// no widgets to reload, no StoreKit, no MapKit search. Health is Health+Android.swift.
 
 import SwiftUI
 
@@ -44,58 +44,6 @@ struct UTType: Hashable, Sendable {
     private nonisolated static let exportedExtensions = [
         "glass.kagerou.piru.share": "pirushare",
     ]
-}
-
-// MARK: - HealthKit (Piru/Utilities/HealthKitVitals.swift, HealthKitBodyMass.swift)
-
-/// Android has no HealthKit; Health Connect is not wired. Every read is "unavailable",
-/// which the session vitals and body-weight screens already present.
-@MainActor
-@Observable
-final class HealthKitVitals {
-    static let shared = HealthKitVitals()
-
-    var isAvailable: Bool { false }
-
-    /// The `@AppStorage` key of the Health-on-sessions switch, the same key the iOS build reads.
-    static let overlayKey = "showSessionVitals"
-    /// The suite ``overlayKey`` lives in: `.standard`, where every setting lives on Android
-    /// (`substitutions.txt`, the app-group rule).
-    static var settingsStore: UserDefaults? {
-        .standard
-    }
-
-    /// Health is never on here, whatever the stored switch says.
-    func isOn(overlay _: Bool) -> Bool { false }
-
-    #if DEBUG
-        /// The synthetic vitals of the iOS screenshot tour; the Android build has none.
-        static var usesFakeVitals: Bool { false }
-    #endif
-
-    func requestFullAccess() async {}
-
-    func connectWouldPrompt() async -> Bool { false }
-
-    func vitals(from _: Date, to _: Date) async -> SessionVitals {
-        SessionVitals(heartRate: [], bloodPressure: [])
-    }
-}
-
-@MainActor
-@Observable
-final class HealthKitBodyMass {
-    static let shared = HealthKitBodyMass()
-
-    enum SyncResult: Equatable {
-        case updated(kg: Double)
-        case noData
-        case unavailable
-    }
-
-    var isAvailable: Bool { false }
-
-    func syncLatest() async -> SyncResult { .unavailable }
 }
 
 // MARK: - StoreKit (Piru/Data/Services/SkinShop.swift)
