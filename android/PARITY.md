@@ -8,7 +8,6 @@ distributed as GitHub APKs, so a counterpart never depends on Google Play servic
 |---|---|---|---|
 | Share images (session, stitched, substance card) | `ImageRenderer` has no Android output, so the image buttons are disabled | render offscreen to a bitmap | M–L |
 | PDF reports (journal summary, session) | the summary card does nothing; the session PDF buttons are disabled | `android.graphics.pdf.PdfDocument` over the bitmaps above | M |
-| Notification actions (Log, Skip Today, Restock, Add Note) | only a tap on the notification body works | `NotificationCompat.Action` and a receiver | M |
 | Shortcuts (App Intents) | excluded | launcher shortcuts opening `piru://` links, a Quick Settings tile | S–M |
 | Home-screen widgets | none | Jetpack Glance widgets | L |
 | Live Activity | none | an ongoing notification with the phase and a countdown | M |
