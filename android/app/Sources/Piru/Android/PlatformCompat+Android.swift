@@ -1,3 +1,4 @@
+import SkipBridge
 import SwiftUI
 
 typealias PlatformImage = UIImage
@@ -31,10 +32,17 @@ enum PlatformPasteboard {
     }
 }
 
+/// The window's haptic feedback (Skip/AndroidHaptics.kt): confirm, a key tap and reject, the
+/// closest of Android's constants to UIKit's success, impact and error.
 enum PlatformHaptics {
-    static func success() {}
-    static func impact() {}
-    static func error() {}
+    static func success() { play(0) }
+    static func impact() { play(1) }
+    static func error() { play(2) }
+
+    private static func play(_ kind: Int) {
+        let kotlin = try? AnyDynamicObject(forStaticsOfClassName: "piru.module.AndroidHaptics")
+        _ = try? kotlin?.play(kind) as Void?
+    }
 }
 
 func openPlatformSettings() {

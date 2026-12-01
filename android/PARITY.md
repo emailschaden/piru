@@ -25,5 +25,4 @@ distributed as GitHub APKs, so a counterpart never depends on Google Play servic
 | Swipe to delete a bubble, inventory reorder | menu only | swipe to dismiss, drag handles | S–M |
 | Seal when the phone locks | toggle hidden | a Keystore key that requires an unlocked device | M |
 | Copy an image or PDF | no-op | `ClipboardManager` with a content URI | S |
-| Haptics | `PlatformHaptics` does nothing | `HapticFeedbackConstants` | S |
 | Watch app | none | Wear OS needs Play services for sync, so it waits | L |

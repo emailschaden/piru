@@ -90,6 +90,7 @@ open class MainActivity: AppCompatActivity {
         AndroidBackupFolder.register(this)
         AndroidCamera.register(this)
         AndroidPrivacy.register(this)
+        AndroidHaptics.register(this)
         enableEdgeToEdge()
 
         setContent {
