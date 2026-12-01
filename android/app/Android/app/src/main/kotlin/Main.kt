@@ -234,6 +234,7 @@ internal fun PresentationRootView(context: ComposeContext) {
     Material3ColorScheme({ colors, isDark -> piruMaterialColors(colors, isDark) }) {
     PresentationRoot(defaultColorScheme = colorScheme, context = context) { ctx ->
         SyncSystemBarsWithTheme()
+        ReportWindowPosture()
         val contentContext = ctx.content()
         Box(modifier = ctx.modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             AppRootView().Compose(context = contentContext)

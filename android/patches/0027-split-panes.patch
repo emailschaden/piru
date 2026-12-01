@@ -1,4 +1,4 @@
-SkipFuseUI has no NavigationSplitView: lay the list and the record side by side in a regular-width window (Android/Views/SplitNavigation+Android.swift)
+SkipFuseUI has no NavigationSplitView: lay the list and the record side by side when the window has room for both, divided at a half-open foldable's hinge (Android/Views/SplitNavigation+Android.swift)
 
 diff --git a/Piru/Navigation/SplitNavigationView.swift b/Piru/Navigation/SplitNavigationView.swift
 index 4102f38a..939dee76 100644

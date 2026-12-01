@@ -1,0 +1,167 @@
+name: Android
+
+# Builds the Android APK with the same scripts a Mac does (android/README.md ▸ Building):
+# setup.sh, build-app.sh, package-apk.sh. A pull request that touches android/ gets a debug
+# APK; a release tag (vMAJOR.MINOR-bBUILD) gets the release APK, signed when the repository
+# holds the release key, and attached to that tag's GitHub release as a draft.
+#
+# Signing secrets (both, or neither): PIRU_RELEASE_KEYSTORE_B64 is the PKCS12 keystore in
+# base64 and PIRU_RELEASE_KEYSTORE_PASSWORD its password, the two values sign-apk.sh otherwise
+# reads from the keychain. Without them the release APK is built unsigned, never signed with
+# another key: an APK signed with any other key could never update an installed copy.
+
+on:
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "debug or release"
+        type: choice
+        options: [debug, release]
+        default: debug
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # -eo pipefail, so a failing script is not hidden by a pipe
+
+env:
+  # skip must match the vendored skip/skipstone tag (setup.sh checks it). Homebrew's cask
+  # installs only the newest release, so the pinned one comes from its GitHub release.
+  SKIP_VERSION: "1.9.13"
+  SKIP_SHA256: "8a0242c19a65e3cb0c1af0cbceb79a7294bd545b47748c007c0a69dc41c9bfdc"
+
+jobs:
+  apk:
+    name: APK (${{ github.event.inputs.config || (startsWith(github.ref, 'refs/tags/') && 'release') || 'debug' }})
+    runs-on: macos-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write # a tag's release APK is uploaded to its release
+    env:
+      PIRU_CONFIG: ${{ github.event.inputs.config || (startsWith(github.ref, 'refs/tags/') && 'release') || 'debug' }}
+      PIRU_ANDROID: /Users/runner/piru-android
+      PIRU_SETUP_NO_EMULATOR: "1"
+      # The runner image exports its own SDK and an NDK 27, which env.sh would take over the
+      # r30 and SDK that setup.sh installs (and the cache below keeps) under PIRU_ANDROID.
+      ANDROID_NDK_HOME: /Users/runner/piru-android/android-ndk-r30
+      ANDROID_HOME: /Users/runner/piru-android/android-sdk
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the bundled substance DB
+        run: pipeline/fetch-db.sh
+      - name: Select latest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install host tools
+        run: |
+          brew install gradle librsvg trash
+          pip install pillow
+          mkdir -p "$RUNNER_TEMP/skip"
+          curl -fsSL -o "$RUNNER_TEMP/skip.zip" \
+            "https://github.com/skiptools/skip/releases/download/$SKIP_VERSION/skip-macos.zip"
+          echo "$SKIP_SHA256  $RUNNER_TEMP/skip.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/skip.zip" -d "$RUNNER_TEMP/skip"
+          echo "$RUNNER_TEMP/skip/skip.artifactbundle/bin" >> "$GITHUB_PATH"
+      # The toolchain, Swift SDK for Android, NDK, SDK and SQLite build: ~5 GB that setup.sh
+      # would otherwise download on every run. Keyed on what decides their versions.
+      - name: Restore the Android toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.PIRU_ANDROID }}/toolchains
+            ${{ env.PIRU_ANDROID }}/swift-sdks
+            ${{ env.PIRU_ANDROID }}/android-ndk-r30
+            ${{ env.PIRU_ANDROID }}/android-sdk
+            ${{ env.PIRU_ANDROID }}/sqlite
+            ${{ env.PIRU_ANDROID }}/downloads/sqlite-amalgamation-*
+          key: android-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/tools/setup.sh', 'android/tools/env.sh', 'android/tools/build-sqlite.sh') }}
+      - name: Set up the Android toolchain
+        run: android/tools/setup.sh
+      - name: Build the app's Swift (stage + both Skip phases)
+        run: |
+          android/tools/build-app.sh || {
+            echo "::group::compiler errors"; cat "$PIRU_ANDROID/build/app.errors" || true; echo "::endgroup::"
+            echo "::group::transpile log (tail)"; tail -80 "$PIRU_ANDROID/build/transpile.log" || true; echo "::endgroup::"
+            echo "::group::bridge build log (tail)"; tail -150 "$PIRU_ANDROID/build/app.log" || true; echo "::endgroup::"
+            exit 1
+          }
+      # The committed lock holds only at the path it was made in (android/AGENTS.md), so a CI
+      # checkout resolves again. Only vendored revisions may differ; anything else is drift.
+      - name: Check the dependency graph against the committed lock
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys
+          sys.path.insert(0, "android/tools")
+          from stage import VENDORED
+          vendored = {name.lower() for name in VENDORED}
+          def pins(path):
+              return {p["identity"]: p["state"] for p in json.load(open(path))["pins"]}
+          committed = pins("android/app/Package.resolved")
+          built = pins(os.path.join(os.environ["PIRU_ANDROID"], "stage", "Package.resolved"))
+          drift = [
+              f"{name}: committed {committed.get(name)} built {built.get(name)}"
+              for name in sorted(set(committed) | set(built))
+              if name not in vendored and committed.get(name) != built.get(name)
+          ]
+          for line in drift:
+              print(f"::warning title=Unpinned dependency moved::{line}")
+          print(f"{len(drift)} unvendored pins differ from android/app/Package.resolved")
+          EOF
+      - name: Package the APK
+        env:
+          PIRU_RELEASE_KEYSTORE_B64: ${{ secrets.PIRU_RELEASE_KEYSTORE_B64 }}
+          PIRU_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.PIRU_RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          if [[ $PIRU_CONFIG == release && -z "$PIRU_RELEASE_KEYSTORE_B64" ]]; then
+            echo "::warning title=Unsigned release::no release key in this repository's secrets; the release APK is unsigned"
+            export PIRU_UNSIGNED=1
+          fi
+          APK=$(android/tools/package-apk.sh | tail -1)
+          VERSION=$(sed -n 's/^MARKETING_VERSION = //p' "$PIRU_ANDROID/stage/Skip.env")
+          BUILD=$(sed -n 's/^CURRENT_PROJECT_VERSION = //p' "$PIRU_ANDROID/stage/Skip.env")
+          SUFFIX=$([[ $APK == *unsigned* ]] && echo "-unsigned" || true)
+          NAME="piru-$VERSION-b$BUILD-$PIRU_CONFIG$SUFFIX.apk"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$APK" "$RUNNER_TEMP/out/$NAME"
+          echo "APK_PATH=$RUNNER_TEMP/out/$NAME" >> "$GITHUB_ENV"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
+          echo "### $NAME ($(du -h "$APK" | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.APK_NAME }}
+          path: ${{ env.APK_PATH }}
+          if-no-files-found: error
+      - name: Attach the APK to the tag's release (draft if new)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 \
+            || gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes ""
+          gh release upload "$TAG" "$APK_PATH" --clobber
+      - name: Upload build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-logs
+          path: ${{ env.PIRU_ANDROID }}/build/*.log
+          if-no-files-found: ignore
