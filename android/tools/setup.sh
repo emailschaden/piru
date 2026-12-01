@@ -7,7 +7,8 @@
 # Each download is fetched only while what it unpacks to is missing, so a restored cache of
 # the unpacked pieces needs none of them.
 set -e
-. "${0:A:h}/env.sh"
+TOOLS="${0:A:h}"
+. "$TOOLS/env.sh"
 
 # Host tools this script does not fetch. Versions are the ones the pipeline is built and
 # tested with; the skip CLI must match the vendored skip/skipstone tag (1.9.13).
@@ -50,7 +51,7 @@ if [[ ! -d "$SQLITE_AMALGAMATION" ]]; then
   fetch "https://sqlite.org/2026/$SQLITE_AMALGAMATION.zip" sqlite.zip
   unzip -qo sqlite.zip
 fi
-"${0:A:h}/build-sqlite.sh"
+"$TOOLS/build-sqlite.sh"
 
 if [[ ! -d "$ANDROID_HOME/cmdline-tools/latest" ]]; then
   fetch https://dl.google.com/android/repository/commandlinetools-mac-15641748_latest.zip cmdline-tools.zip
