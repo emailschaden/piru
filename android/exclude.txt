@@ -55,6 +55,6 @@ Piru/Data/Profiles/ProfilePhotoImporter.swift
 # observers and UIKit scroll views. Android is measured from outside the process instead.
 Piru/Utilities/Perf/*
 
-# The Kaleidoscope skin's controls on the Skins page. Android wears no skin, so they never show;
+# The Kaleidoscope skin's controls on the Skins page. Android shelves the Kaleidoscope (patch 0040), so they never show;
 # Android/Views/Kaleidoscope+Android.swift stands in the two rows the page names.
 Piru/Views/Settings/KaleidoscopeControls.swift

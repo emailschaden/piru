@@ -1,0 +1,108 @@
+Android sells no skins: every skin reads Free, the Skins page and onboarding say so instead of offering a purchase, and Restore Purchases and Redeem a Code are left out; Follow System follows Android
+
+diff --git a/Piru/Views/Components/SkinWardrobe.swift b/Piru/Views/Components/SkinWardrobe.swift
+index 31ff538..e227cdc 100644
+--- a/Piru/Views/Components/SkinWardrobe.swift
++++ b/Piru/Views/Components/SkinWardrobe.swift
+@@ -169,10 +169,18 @@ struct SkinStatus: View {
+     }
+ 
+     private var systemImage: String? {
++        #if os(Android)
++            nil
++        #else
+         if skin.tier == .free { nil } else if owned { "checkmark.seal.fill" } else { "lock.fill" }
++        #endif
+     }
+ 
+     private var title: String {
++        #if os(Android)
++            // Every skin is free on Android.
++            return String(localized: "Free")
++        #else
+         if skin.tier == .free {
+             String(localized: "Free")
+         } else if owned {
+@@ -180,6 +188,7 @@ struct SkinStatus: View {
+         } else {
+             shop.product(for: skin)?.displayPrice ?? String(localized: "Paid")
+         }
++        #endif
+     }
+ }
+ 
+@@ -293,8 +302,10 @@ struct SkinPrimaryAction: View {
+ /// shop rather than about the skin in front, stacked under onboarding's picker.
+ struct SkinShopOffers: View {
+     var body: some View {
++        #if !os(Android)
+         SkinEverythingOffer()
+         SkinRestoreButton()
++        #endif
+     }
+ }
+ 
+diff --git a/Piru/Views/Onboarding/OnboardingSkinsStep.swift b/Piru/Views/Onboarding/OnboardingSkinsStep.swift
+index 2117ab1..31b0767 100644
+--- a/Piru/Views/Onboarding/OnboardingSkinsStep.swift
++++ b/Piru/Views/Onboarding/OnboardingSkinsStep.swift
+@@ -15,10 +15,18 @@ struct OnboardingSkinsStep: View {
+     /// picker and the offers under it fit a tall phone without scrolling.
+     private static let cardWidth: CGFloat = 152
+ 
++    private static var subtitle: LocalizedStringResource {
++        #if os(Android)
++            "Every skin is free on Android."
++        #else
++            "Buy once, keep forever. Skins keep Piru independent: no ads, no subscription, and every feature free."
++        #endif
++    }
++
+     var body: some View {
+         OnboardingLayout(
+             title: "Make it yours",
+-            subtitle: "Buy once, keep forever. Skins keep Piru independent: no ads, no subscription, and every feature free.",
++            subtitle: Self.subtitle,
+         ) {
+             EmptyView()
+         } mid: {
+diff --git a/Piru/Views/Settings/SkinsView.swift b/Piru/Views/Settings/SkinsView.swift
+index f54b126..8a3fe9e 100644
+--- a/Piru/Views/Settings/SkinsView.swift
++++ b/Piru/Views/Settings/SkinsView.swift
+@@ -197,7 +197,11 @@ struct SkinsView: View {
+                         }
+                         .pickerStyle(.menu)
+                     } footer: {
++                        #if os(Android)
++                            Text("Every skin has a light and a dark side. Follow System switches with Android.")
++                        #else
+                         Text("Every skin has a light and a dark side. Follow System switches with iOS.")
++                        #endif
+                     }
+ 
+                     if showsOffer {
+@@ -230,17 +234,23 @@ struct SkinsView: View {
+                             .frame(width: Self.layoutPickerWidth)
+                         }
+                     } footer: {
++                        #if os(Android)
++                            Text("Every skin is free on Android.")
++                        #else
+                         if shop.handover.channel == .testFlight {
+                             Text("Purchases in TestFlight are free tests and stay in TestFlight.")
+                         } else {
+                             Text("Buy once, keep forever. Skins keep Piru independent: no ads, no subscription, and every feature free.")
+                         }
++                        #endif
+                     }
+ 
++                    #if !os(Android)
+                     Section {
+                         SkinRestoreButton()
+                         if shop.handover.channel.redeemsCodes { SkinRedeemButton() }
+                     }
++                    #endif
+ 
+                     // Last, so that it arriving with a partner's skin moves nothing
+                     // above it.

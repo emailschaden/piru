@@ -107,7 +107,7 @@ struct Product: Identifiable, Hashable {
     let displayPrice: String
 }
 
-/// The skin shop without a store: ownership is what SkinDefaults grants for free, and
+/// The skin shop without a store: SkinDefaults grants every skin on Android (patch 0040), and
 /// nothing can be bought or restored.
 @Observable
 @MainActor

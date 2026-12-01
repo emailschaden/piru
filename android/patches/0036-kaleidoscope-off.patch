@@ -1,4 +1,4 @@
-Android wears no skin, so the Kaleidoscope never shows: its tint is not activated at launch (it ticks every 20 seconds and may plan a flight off the main actor), and its reduce-motion check, which has a UIKit and an AppKit branch, gets an Android one
+Android shelves the Kaleidoscope (patch 0040), so it never shows there: its tint is not activated at launch (it ticks every 20 seconds and may plan a flight off the main actor), and its reduce-motion check, which has a UIKit and an AppKit branch, gets an Android one
 
 diff --git a/Piru/App/AppLaunch.swift b/Piru/App/AppLaunch.swift
 index 859cded9..2fd0606c 100644
@@ -9,7 +9,7 @@ index 859cded9..2fd0606c 100644
          // shorthands in Shared/ follow a skin change, not a UserDefaults snapshot.
          SkinStore.activate()
 +        #if os(Android)
-+            // Android wears no skin, so the Kaleidoscope never shows: nothing tints or ticks for it.
++            // Android shelves the Kaleidoscope, so it never shows: nothing tints or ticks for it.
 +        #else
          KaleidoscopeTint.activate()
 +        #endif
@@ -25,7 +25,7 @@ index c36f8d68..f80659b7 100644
      /// with it.
      private static var travels: Bool {
 +        #if os(Android)
-+            // Android wears no skin, so the scene never moves there.
++            // Android shelves the Kaleidoscope, so the scene never moves there.
 +            let reduceMotion = true
 +        #else
          #if canImport(UIKit)

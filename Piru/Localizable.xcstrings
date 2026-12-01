@@ -112162,6 +112162,62 @@
           }
         }
       }
+    },
+    "Every skin is free on Android." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Android 上，所有皮肤都免费。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Android 上，所有皮膚都免費。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Android, todos los temas son gratis."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Android, todos los temas son gratis."
+          }
+        }
+      }
+    },
+    "Every skin has a light and a dark side. Follow System switches with Android." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个皮肤都有浅色和深色两面。跟随系统会随 Android 切换。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個皮膚都有淺色和深色兩面。跟隨系統會隨 Android 切換。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada tema tiene un lado claro y uno oscuro. Seguir el sistema cambia junto con Android."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada tema tiene un lado claro y uno oscuro. Seguir el sistema cambia junto con Android."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

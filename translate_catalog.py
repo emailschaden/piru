@@ -7401,6 +7401,11 @@ T = {
     "Food": ("食物", "食物"),
     # Android-only strings (android/app/Sources): the document stand-in and About's Android licenses.
     "Nothing to Share": ("没有可分享的内容", "沒有可分享的內容"),
+    "Every skin is free on Android.": ("在 Android 上，所有皮肤都免费。", "在 Android 上，所有皮膚都免費。"),
+    "Every skin has a light and a dark side. Follow System switches with Android.": (
+        "每个皮肤都有浅色和深色两面。跟随系统会随 Android 切换。",
+        "每個皮膚都有淺色和深色兩面。跟隨系統會隨 Android 切換。",
+    ),
     "The file picker could not be opened.": ("无法打开文件选择器。", "無法開啟檔案選擇器。"),
     "The share sheet could not be opened.": ("无法打开分享面板。", "無法開啟分享面板。"),
     "Camera Off": ("相机已关闭", "相機已關閉"),
@@ -9900,6 +9905,9 @@ if __name__ == "__main__":
         "Choose something from the list to see it here.",
         "%lld entries, busiest on %@, %@ on average",
     }
+
+    # Android-only (android/patches/0040-0041): skins are free there.
+    NEW_KEYS.update({"Every skin is free on Android.", "Every skin has a light and a dark side. Follow System switches with Android."})
 
     NEW_KEYS.update(
         {

@@ -3443,6 +3443,8 @@ ES = {
     "Kotlin, AndroidX, Jetpack Compose, Coil, ZXing, Material Symbols, swift-crypto, swift-asn1, swift-jni and swift-android-native.": "Kotlin, AndroidX, Jetpack Compose, Coil, ZXing, Material Symbols, swift-crypto, swift-asn1, swift-jni y swift-android-native.",
     "ICU, the Unicode data behind dates, numbers and text on Android.": "ICU, los datos Unicode detrás de fechas, números y texto en Android.",
     "curl, part of Foundation's networking on Android.": "curl, parte de las funciones de red de Foundation en Android.",
+    "Every skin is free on Android.": "En Android, todos los temas son gratis.",
+    "Every skin has a light and a dark side. Follow System switches with Android.": "Cada tema tiene un lado claro y uno oscuro. Seguir el sistema cambia junto con Android.",
     "BoringSSL, part of Foundation's networking on Android.": "BoringSSL, parte de las funciones de red de Foundation en Android.",
     "commonmark-java. Copyright © Robin Stocker.": "commonmark-java. Copyright © Robin Stocker.",
     "The folder picker could not be opened.": "No se pudo abrir el selector de carpetas.",

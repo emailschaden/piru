@@ -11,7 +11,6 @@
 0011-dynamic-tabs.patch
 0012-backdrop-plain.patch
 0013-quicklog-one-presentation.patch
-0014-no-skins.patch
 0015-capped-width-view.patch
 0016-folder-backup.patch
 0017-settings-report-a-problem.patch
@@ -36,3 +35,6 @@
 0036-kaleidoscope-off.patch
 0037-kaleidoscope-field.patch
 0038-kaleidoscope-palette.patch
+0040-skins-free.patch
+0041-skins-no-store.patch
+0042-skin-preview-swatch.patch
