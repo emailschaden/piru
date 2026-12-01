@@ -8,7 +8,7 @@ distributed as GitHub APKs, so a counterpart never depends on Google Play servic
 |---|---|---|---|
 | Share images (session, stitched, substance card) | `ImageRenderer` has no Android output, so the image buttons are disabled | render offscreen to a bitmap | M–L |
 | PDF reports (journal summary, session) | the summary card does nothing; the session PDF buttons are disabled | `android.graphics.pdf.PdfDocument` over the bitmaps above | M |
-| Shortcuts (App Intents) | excluded | launcher shortcuts opening `piru://` links, a Quick Settings tile | S–M |
+| Shortcuts actions (add a session note or summary, restock, switch journal) | launcher shortcuts cover Log Dose, Interactions and Inventory | more launcher shortcuts or a Quick Settings tile where a deep link can carry the action | S |
 | Home-screen widgets | none | Jetpack Glance widgets | L |
 | Live Activity | none | an ongoing notification with the phase and a countdown | M |
 | Box and label scanner | Scan buttons hidden; Identify a Box says scanning is unavailable | CameraX with ZXing for barcodes (already used for pairing); text recognition later | M / L |

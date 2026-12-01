@@ -3,4 +3,7 @@
     <string name="report_shortcut_short">报告</string>
     <string name="report_shortcut_long">报告问题</string>
     <string name="report_failed">无法写入报告。</string>
+    <string name="log_shortcut">记录剂量</string>
+    <string name="interactions_shortcut">相互作用</string>
+    <string name="inventory_shortcut">库存</string>
 </resources>

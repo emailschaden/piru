@@ -3,4 +3,7 @@
     <string name="report_shortcut_short">Informar</string>
     <string name="report_shortcut_long">Informar de un problema</string>
     <string name="report_failed">No se pudo escribir el informe.</string>
+    <string name="log_shortcut">Registrar dosis</string>
+    <string name="interactions_shortcut">Interacciones</string>
+    <string name="inventory_shortcut">Inventario</string>
 </resources>

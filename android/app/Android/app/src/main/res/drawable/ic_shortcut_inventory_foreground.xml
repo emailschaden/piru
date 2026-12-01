@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A launcher shortcut's glyph in the accent, at half the 108 dp canvas, inside the adaptive
+     icon's 72 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:pivotX="480" android:pivotY="480" android:scaleX="0.5" android:scaleY="0.5">
+        <!-- A box with its lid. -->
+        <path
+            android:strokeColor="#FFAD365B"
+            android:strokeWidth="64"
+            android:strokeLineJoin="round"
+            android:pathData="M200,360H760V760Q760,800 720,800H240Q200,800 200,760Z" />
+        <path
+            android:strokeColor="#FFAD365B"
+            android:strokeWidth="64"
+            android:strokeLineJoin="round"
+            android:pathData="M160,200H800V360H160Z" />
+        <path
+            android:strokeColor="#FFAD365B"
+            android:strokeWidth="64"
+            android:strokeLineCap="round"
+            android:pathData="M400,480H560" />
+    </group>
+</vector>
