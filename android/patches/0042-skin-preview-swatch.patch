@@ -1,0 +1,18 @@
+Android has no offscreen render to photograph a skin's Journal with, so a card that is not the live one draws the skin's colors as a sketch (Android/Views/SkinPreviewSwatch+Android.swift) instead of a blank ground
+
+diff --git a/Piru/Views/Components/SkinPreviewCard.swift b/Piru/Views/Components/SkinPreviewCard.swift
+index f9e4c64..06dfa15 100644
+--- a/Piru/Views/Components/SkinPreviewCard.swift
++++ b/Piru/Views/Components/SkinPreviewCard.swift
+@@ -55,7 +55,11 @@ struct SkinPreviewCard: View {
+             } else if let picture {
+                 picture.resizable()
+             } else {
++                #if os(Android)
++                    SkinPreviewSwatch(skin: skin)
++                #else
+                 skin.background
++                #endif
+             }
+         }
+         .frame(width: screen.width, height: screen.height)

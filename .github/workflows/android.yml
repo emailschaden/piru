@@ -99,6 +99,7 @@ jobs:
         run: |
           android/tools/build-app.sh || {
             echo "::group::compiler errors"; cat "$PIRU_ANDROID/build/app.errors" || true; echo "::endgroup::"
+            echo "::group::transpile errors"; grep -E "(error|fatal error): " "$PIRU_ANDROID/build/transpile.log" | grep -v "no such module 'Android'" | sort -u | head -80 || true; echo "::endgroup::"
             echo "::group::transpile log (tail)"; tail -80 "$PIRU_ANDROID/build/transpile.log" || true; echo "::endgroup::"
             echo "::group::bridge build log (tail)"; tail -150 "$PIRU_ANDROID/build/app.log" || true; echo "::endgroup::"
             exit 1

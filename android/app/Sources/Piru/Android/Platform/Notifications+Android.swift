@@ -1,9 +1,10 @@
 // What UserNotifications gives the iOS build beyond SkipFuseUI's bridge: relevance, which Android
 // has no counterpart for (SkipUI maps the interruption level to a notification channel); actionable
-// categories, which register nothing, since an Android notification action needs a Kotlin broadcast
-// receiver this build does not ship; and the completion-handler calls, which SkipFuseUI has only in
-// async form, applied in the order they were made.
+// categories, saved for SkipUI's worker to show as buttons (Skip/AndroidNotificationCategories.kt,
+// vendor/skip-ui/0020); and the completion-handler calls, which SkipFuseUI has only in async form,
+// applied in the order they were made.
 
+import SkipBridge
 import SwiftUI
 import Synchronization
 
@@ -58,9 +59,11 @@ final nonisolated class UNNotificationAction: Hashable {
 
 final nonisolated class UNNotificationCategory: Hashable {
     let identifier: String
+    let actions: [UNNotificationAction]
 
-    init(identifier: String, actions _: [UNNotificationAction], intentIdentifiers _: [String], options _: UNNotificationCategoryOptions = []) {
+    init(identifier: String, actions: [UNNotificationAction], intentIdentifiers _: [String], options _: UNNotificationCategoryOptions = []) {
         self.identifier = identifier
+        self.actions = actions
     }
 
     static func == (lhs: UNNotificationCategory, rhs: UNNotificationCategory) -> Bool { lhs.identifier == rhs.identifier }
@@ -68,7 +71,17 @@ final nonisolated class UNNotificationCategory: Hashable {
 }
 
 nonisolated extension UNUserNotificationCenter {
-    func setNotificationCategories(_: Set<UNNotificationCategory>) {}
+    /// Saves each category's actions for SkipUI's worker, which shows them as buttons on the
+    /// category's notifications. Every action opens Piru, as the body does, and the delegate
+    /// receives its identifier: an action iOS runs in the background runs once Piru is open.
+    func setNotificationCategories(_ categories: Set<UNNotificationCategory>) {
+        let encoded = categories.map { category in
+            let actions = category.actions.map { "\($0.identifier)\t\($0.title)" }.joined(separator: "\n")
+            return "\(category.identifier)\u{1C}\(actions)"
+        }.joined(separator: "\u{1D}")
+        let kotlin = try? AnyDynamicObject(forStaticsOfClassName: "piru.module.AndroidNotificationCategories")
+        _ = try? kotlin?.save(encoded) as Void?
+    }
 
     func add(_ request: UNNotificationRequest, withCompletionHandler completion: (@Sendable (Error?) -> Void)? = nil) {
         AndroidNotificationQueue.shared.add(request, to: self, completion: completion)
@@ -215,14 +228,21 @@ final nonisolated class AndroidNotificationQueue: Sendable {
     }
 }
 
-/// The notification delegate on Android. A tap lands at the notification's deep link, as
-/// `DoseNotificationDelegate` does on iOS. SkipUI posts every scheduled notification, in the
-/// foreground too, and never asks `willPresent`.
+/// The notification delegate on Android, answering as `DoseNotificationDelegate` does on iOS:
+/// Skip Today marks the reminder's occurrences skipped, and a tap or any other action (Log,
+/// Restock, Add Note) lands at the notification's deep link. SkipUI posts every scheduled
+/// notification, in the foreground too, and never asks `willPresent`.
 final class AndroidNotificationDelegate: UNUserNotificationCenterDelegate, @unchecked Sendable {
     static let shared = AndroidNotificationDelegate()
 
     func userNotificationCenter(_: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        let link = response.notification.request.content.userInfo[DoseNotificationManager.deepLinkUserInfoKey] as? String
+        let userInfo = response.notification.request.content.userInfo
+        if response.actionIdentifier == DoseNotificationManager.skipTodayActionID {
+            guard let target = userInfo[DoseNotificationManager.skipTargetUserInfoKey] as? String else { return }
+            await MainActor.run { DoseNotificationManager.skipMedsToday(target: target) }
+            return
+        }
+        let link = userInfo[DoseNotificationManager.deepLinkUserInfoKey] as? String
         guard let link, let url = URL(string: link), let outcome = DeepLink.decode(url) else { return }
         await MainActor.run { AppNavigator.shared.apply(outcome) }
     }

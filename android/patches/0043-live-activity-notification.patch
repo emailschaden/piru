@@ -1,0 +1,18 @@
+Android shows the Live Activity as an ongoing notification: LiveActivityManager is Android/Platform/LiveActivity+Android.swift's manager there, in place of the do-nothing stand-in the Mac takes
+
+diff --git a/Piru/Utilities/LiveActivityManager.swift b/Piru/Utilities/LiveActivityManager.swift
+index 00c3529..69f3758 100644
+--- a/Piru/Utilities/LiveActivityManager.swift
++++ b/Piru/Utilities/LiveActivityManager.swift
+@@ -67,7 +67,10 @@ struct DoseSnapshot {
+     }
+ }
+ 
+-#if os(iOS)
++#if os(Android)
++    /// The session as an ongoing notification (Android/Platform/LiveActivity+Android.swift).
++    typealias LiveActivityManager = AndroidLiveActivityManager
++#elseif os(iOS)
+     /// Manages the iOS Live Activity (Lock Screen / Dynamic Island widget) lifecycle.
+     ///
+     /// Singleton owned by the app process. Responsibilities:

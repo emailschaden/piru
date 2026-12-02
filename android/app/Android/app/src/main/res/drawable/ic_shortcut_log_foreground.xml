@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A launcher shortcut's glyph in the accent, at half the 108 dp canvas, inside the adaptive
+     icon's 72 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:pivotX="480" android:pivotY="480" android:scaleX="0.5" android:scaleY="0.5">
+        <!-- A plus. -->
+        <path
+            android:strokeColor="#FFAD365B"
+            android:strokeWidth="80"
+            android:strokeLineCap="round"
+            android:pathData="M480,220V740M220,480H740" />
+    </group>
+</vector>

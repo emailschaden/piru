@@ -1,0 +1,50 @@
+Android has no store to sell a skin through: every skin is usable there, for free (the person's choice, 2026-12-01), and the skins picker is offered at launch as on iOS. The Kaleidoscope stays shelved on Android until its shader field and moving colors draw there. iOS pricing is unchanged
+
+diff --git a/Piru/Views/Launch/LaunchSheetModifier.swift b/Piru/Views/Launch/LaunchSheetModifier.swift
+index 48f03e1..2afe77b 100644
+--- a/Piru/Views/Launch/LaunchSheetModifier.swift
++++ b/Piru/Views/Launch/LaunchSheetModifier.swift
+@@ -136,7 +136,11 @@ struct LaunchSheetModifier: ViewModifier {
+     /// Someone who has never had the picker in front of them, wears the skin
+     /// the app came in and owns none: everyone else has found it already.
+     private var skinsPickerIsDue: Bool {
+-        #if os(iOS)
++        #if os(Android)
++            guard promptsAreEnabled, !SkinsPickerRecord.seen, appLaunchCount >= Threshold.skinsPickerLaunches else { return false }
++            guard SkinStore.shared.chosen == SkinDefaults.skinDefault else { return false }
++            return hasLoggedDose
++        #elseif os(iOS)
+             guard promptsAreEnabled, !SkinsPickerRecord.seen, appLaunchCount >= Threshold.skinsPickerLaunches else { return false }
+             guard SkinStore.shared.chosen == SkinDefaults.skinDefault, SkinShop.shared.owned.isEmpty else { return false }
+             return hasLoggedDose
+diff --git a/Shared/Skin/Skin.swift b/Shared/Skin/Skin.swift
+index b000881..e944932 100644
+--- a/Shared/Skin/Skin.swift
++++ b/Shared/Skin/Skin.swift
+@@ -102,7 +102,13 @@ enum Skin: String, CaseIterable, Identifiable, Sendable {
+     /// Skins kept in the code but out of the picker. Paper Garden waits on a
+     /// polish pass for its paper surface and garden; everything it needs stays
+     /// in place so un-shelving is one line.
++    #if os(Android)
++        /// Android also holds back the Kaleidoscope: its field is a Metal shader and its colors
++        /// follow a hue that moves at runtime, neither of which Android draws yet.
++        nonisolated static let shelved: Set<Skin> = [.paperGarden, .kaleidoscope]
++    #else
+     nonisolated static let shelved: Set<Skin> = [.paperGarden]
++    #endif
+ 
+     /// What the picker offers, in the order it offers them. A skin that is not
+     /// in ``shelf`` yet follows the ones that are.
+@@ -1502,7 +1508,12 @@ nonisolated enum SkinDefaults {
+     }
+ 
+     static func usable(_ skin: Skin, owned: Set<String>) -> Bool {
++        #if os(Android)
++            // Android has no store to sell a skin through, so every skin is free there.
++            return true
++        #else
+         guard let productID = skin.productID else { return true }
+         return owned.contains(productID) || owned.contains(SkinProducts.everything)
++        #endif
+     }
+ }

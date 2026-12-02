@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-press the launcher icon → Report a problem: writes the problem report and opens the
-     share chooser without starting the app's UI (Skip/AndroidDiagnostics.kt), so it works while
-     the app crashes as it launches. -->
+<!-- Long-press the launcher icon. Log Dose, Interactions and Inventory open Piru at their piru://
+     link (DeepLink.swift), as iOS's Shortcuts actions do. Report a problem writes the problem
+     report and opens the share chooser without starting the app's UI (Skip/AndroidDiagnostics.kt),
+     so it works while the app crashes as it launches. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="log-dose"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_log"
+        android:shortcutShortLabel="@string/log_shortcut"
+        android:shortcutLongLabel="@string/log_shortcut">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="piru://quicklog"
+            android:targetPackage="glass.kagerou.piru"
+            android:targetClass="piru.module.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="interactions"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_interactions"
+        android:shortcutShortLabel="@string/interactions_shortcut"
+        android:shortcutLongLabel="@string/interactions_shortcut">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="piru://tool/interactions"
+            android:targetPackage="glass.kagerou.piru"
+            android:targetClass="piru.module.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="inventory"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_inventory"
+        android:shortcutShortLabel="@string/inventory_shortcut"
+        android:shortcutLongLabel="@string/inventory_shortcut">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="piru://tool/inventory"
+            android:targetPackage="glass.kagerou.piru"
+            android:targetClass="piru.module.MainActivity" />
+    </shortcut>
     <shortcut
         android:shortcutId="report-problem"
         android:enabled="true"

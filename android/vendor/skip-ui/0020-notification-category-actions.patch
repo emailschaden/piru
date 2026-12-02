@@ -1,0 +1,111 @@
+A notification shows its category's actions as buttons, which open the activity like the body does and report the action's identifier to the delegate's didReceive; the app saves each category's actions, since setNotificationCategories is not bridged. Proposed upstream.
+
+diff --git a/Sources/SkipUI/SkipUI/UIKit/UserNotifications.swift b/Sources/SkipUI/SkipUI/UIKit/UserNotifications.swift
+index 6abe33f..29d86bf 100644
+--- a/Sources/SkipUI/SkipUI/UIKit/UserNotifications.swift
++++ b/Sources/SkipUI/SkipUI/UIKit/UserNotifications.swift
+@@ -286,6 +286,30 @@ public final class UNUserNotificationCenter {
+     static let generationKey = requestKeyPrefix + "generation"
+     static let interruptionLevelKey = requestKeyPrefix + "interruptionLevel"
+     static let silentKey = requestKeyPrefix + "silent"
++    /// The request's category, whose actions NotificationWorker shows as buttons.
++    static let categoryKey = requestKeyPrefix + "category"
++    /// Where a category's actions are kept, `categoryActionsKeyPrefix + identifier`: the actions'
++    /// identifiers and titles, joined by `actionFieldSeparator` and `actionSeparator`. The app
++    /// writes them, since this center's `setNotificationCategories` is not bridged.
++    static let categoryActionsKeyPrefix = "category_actions_"
++    static let actionFieldSeparator = "\t"
++    static let actionSeparator = "\n"
++
++    /// The actions saved for `category`, as identifier and title.
++    static func categoryActions(_ category: String, context: Context) -> [(String, String)] {
++        let preferences = context.getSharedPreferences("__skip_usernotifications", Context.MODE_PRIVATE)
++        guard let saved = preferences.getString(categoryActionsKeyPrefix + category, nil), !saved.isEmpty else {
++            return []
++        }
++        var actions: [(String, String)] = []
++        for entry in saved.components(separatedBy: actionSeparator) {
++            let fields = entry.components(separatedBy: actionFieldSeparator)
++            if fields.count == 2 {
++                actions.append((fields[0], fields[1]))
++            }
++        }
++        return actions
++    }
+ 
+     private static let preferencesName = "__skip_usernotifications"
+     /// The work data of each scheduled request by identifier, from which the request is listed, repeated and re-armed.
+@@ -304,6 +328,9 @@ public final class UNUserNotificationCenter {
+     /// request is listed and re-armed, and how the notification interrupts.
+     static func putRequestFields(of request: UNNotificationRequest, into builder: Data.Builder) {
+         builder.putInt(interruptionLevelKey, request.content.interruptionLevel.rawValue)
++        if !request.content.categoryIdentifier.isEmpty {
++            builder.putString(categoryKey, request.content.categoryIdentifier)
++        }
+         if request.content.sound == nil {
+             builder.putBoolean(silentKey, true)
+         }
+@@ -851,7 +878,13 @@ public final class UNUserNotificationCenter {
+             preferences.edit().remove(responseTokenKey(identifier)).commit()
+ 
+             var userInfo: [AnyHashable: Any] = [:]
+-            for key in extras.keySet() where key != NotificationWorker.identifierKey && key != NotificationWorker.tokenKey && key != NotificationWorker.dateKey {
++            let actionIdentifier = extras.getString(NotificationWorker.actionKey) ?? UNNotificationDefaultActionIdentifier
++            if extras.getString(NotificationWorker.actionKey) != nil {
++                // An action button leaves its notification posted; the action is the answer to it.
++                let notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as! NotificationManager
++                notificationManager.cancel(extras.getInt(NotificationWorker.notificationIDKey, 0))
++            }
++            for key in extras.keySet() where key != NotificationWorker.identifierKey && key != NotificationWorker.tokenKey && key != NotificationWorker.dateKey && key != NotificationWorker.actionKey && key != NotificationWorker.notificationIDKey {
+                 // NotificationWorker writes these types only.
+                 if let value = extras.get(key), value is String || value is Bool || value is Int || value is Double {
+                     userInfo[key] = value
+@@ -861,7 +894,7 @@ public final class UNUserNotificationCenter {
+             content.userInfo = userInfo
+             let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)
+             let date = Date(timeIntervalSince1970: Double(extras.getLong(NotificationWorker.dateKey, 0)) / 1000.0)
+-            return UNNotificationResponse(actionIdentifier: UNNotificationDefaultActionIdentifier, notification: UNNotification(request: request, date: date))
++            return UNNotificationResponse(actionIdentifier: actionIdentifier, notification: UNNotification(request: request, date: date))
+         } catch {
+             logger.warning("ignoring an unreadable intent: \(error)")
+             return nil
+@@ -1510,6 +1543,10 @@ public class NotificationWorker : Worker {
+     static let dateKey = "skip.ui.UNNotification.date"
+     /// The extra that carries the token proving the intent came from the notification.
+     static let tokenKey = "skip.ui.UNNotificationResponse.token"
++    /// The extra that carries the identifier of the action button that opened the intent.
++    static let actionKey = "skip.ui.UNNotificationResponse.action"
++    /// The extra that carries the posted notification's id, so an action can take it down.
++    static let notificationIDKey = "skip.ui.UNNotification.id"
+ 
+     public init(context: Context, params: WorkerParameters) {
+         super.init(context, params)
+@@ -1543,6 +1580,7 @@ public class NotificationWorker : Worker {
+             }
+         }
+         bundle.putLong(NotificationWorker.dateKey, System.currentTimeMillis())
++        bundle.putInt(NotificationWorker.notificationIDKey, id)
+         if let identifier = inputData.getString(NotificationWorker.identifierKey) {
+             bundle.putString(NotificationWorker.tokenKey, UNUserNotificationCenter.issueResponseToken(identifier: identifier, context: context))
+         }
+@@ -1566,7 +1604,19 @@ public class NotificationWorker : Worker {
+             .setContentIntent(pendingIntent)
+             .setPriority(channel.priority)
+             .setSilent(channel.silent)
+-        
++
++        // The category's actions as buttons. Each opens the activity as the body does, with the
++        // action's identifier; a pending intent is told apart by its intent's action, not extras.
++        if let category = inputData.getString(UNUserNotificationCenter.categoryKey), let intent = intent {
++            for action in UNUserNotificationCenter.categoryActions(category, context: context) {
++                let actionIntent = Intent(intent)
++                actionIntent.setAction("skip.ui.notification.action." + action.0)
++                actionIntent.putExtra(NotificationWorker.actionKey, action.0)
++                let actionPendingIntent = PendingIntent.getActivity(context, id, actionIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)
++                builder.addAction(0, action.1, actionPendingIntent)
++            }
++        }
++
+         // Update the notification icon.
+         if let url = imageAttachmentUrl {
+             builder.setSmallIcon(IconCompat.createWithContentUri(url))
